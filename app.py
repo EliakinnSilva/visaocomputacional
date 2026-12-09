@@ -92,7 +92,7 @@ class ImageCaptureApp:
             messagebox.showerror("Erro", "Número de imagens deve ser um inteiro.")
             return
 
-        save_path = r"C:\Users\eliak\visaocomputacional\dataset"
+        save_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset")
         capture_images(user_name, save_path, num_images)
 
     def train_recognition(self):

@@ -86,10 +86,13 @@ def predict_user(image_path, model, class_indices, threshold=0.7):
                 return class_name
 
 
-# Carregar o modelo treinado e prever uma nova imagem
-model = load_model('user_recognition_model_final.keras')
-class_indices = train_generator.class_indices
-
+# Carregar o modelo treinado e prever uma nova imagem (só se houver uma para testar)
 image_path = 'path_to_new_image.jpg'  # caminho para a nova imagem
-user = predict_user(image_path, model, class_indices)
-print(f'O usuário é: {user}')
+if os.path.exists(image_path):
+    model = load_model('user_recognition_model_final.keras')
+    class_indices = train_generator.class_indices
+    user = predict_user(image_path, model, class_indices)
+    print(f'O usuário é: {user}')
+else:
+    print(f'Imagem de teste {image_path} não encontrada. Treino concluído;'
+          ' rode reconhecimento_gui.py para reconhecer pela webcam.')

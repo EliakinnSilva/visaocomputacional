@@ -18,8 +18,8 @@ def classify_frame(frame, model):
     prediction = model.predict(preprocessed_frame)
     return prediction
 
-# Carregar o modelo treinado
-model = tf.keras.models.load_model('user_recognition_model.h5')
+# Carregar o modelo treinado (gerado por treinamento.py)
+model = tf.keras.models.load_model('user_recognition_model_final.keras')
 
 # Carregar o classificador Haar Cascade para detecção de rostos
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
@@ -36,12 +36,12 @@ start_time = time.time()
 interval = 3
 
 # Criar a pasta para armazenar imagens
-images_folder_path = r"C:\Users\eliak\visaocomputacional\imagens"
+images_folder_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "imagens")
 if not os.path.exists(images_folder_path):
     os.makedirs(images_folder_path)
 
-# Lista de nomes de classes
-class_names = ['user1', 'user2', 'user3']  # Adicione os nomes de usuários conforme necessário
+# Lista de nomes de classes: uma pasta por usuário dentro de dataset/
+class_names = sorted(os.listdir('dataset'))
 
 while True:
     ret, frame = cap.read()
